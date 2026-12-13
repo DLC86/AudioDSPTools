@@ -18,7 +18,7 @@ if(BUILD_TESTING)
 	add_test(NAME wav_utf8_path COMMAND test_wav_utf8)
 endif()
 
-source_group(NAM ${CMAKE_CURRENT_SOURCE_DIR} FILES ${AUDIO_DSP_TOOLS_SOURCES})
+source_group(NAM FILES ${AUDIO_DSP_TOOLS_SOURCES})
 
 target_compile_features(${TOOLS} PUBLIC cxx_std_17)
 
