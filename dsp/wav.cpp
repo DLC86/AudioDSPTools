@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstring> // strncmp
 #include <cmath> // pow
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -341,7 +342,7 @@ dsp::wav::LoadReturnCode dsp::wav::Load(const char* fileName, std::vector<float>
 {
   // FYI: https://www.mmsp.ece.mcgill.ca/Documents/AudioFormats/WAVE/WAVE.html
   // Open the WAV file for reading
-  std::ifstream wavFile(fileName, std::ios::binary);
+  std::ifstream wavFile(std::filesystem::u8path(fileName), std::ios::binary);
 
   // Check if the file was opened successfully
   if (!wavFile.is_open())

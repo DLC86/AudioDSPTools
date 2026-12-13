@@ -12,6 +12,12 @@ include_directories(tools ${NAM_DEPS_PATH}/nlohmann)
 add_executable(loadmodel loadmodel.cpp ${AUDIO_DSP_TOOLS_SOURCES})
 add_executable(benchmodel benchmodel.cpp ${AUDIO_DSP_TOOLS_SOURCES})
 
+if(BUILD_TESTING)
+	add_executable(test_wav_utf8 test_wav_utf8.cpp ../dsp/wav.cpp)
+	target_compile_features(test_wav_utf8 PRIVATE cxx_std_17)
+	add_test(NAME wav_utf8_path COMMAND test_wav_utf8)
+endif()
+
 source_group(NAM ${CMAKE_CURRENT_SOURCE_DIR} FILES ${AUDIO_DSP_TOOLS_SOURCES})
 
 target_compile_features(${TOOLS} PUBLIC cxx_std_17)
